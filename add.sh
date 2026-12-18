@@ -8,9 +8,9 @@ ext=${${url%%\?*}:e:l}
 [[ -n $ext && ${#ext} -le 4 ]] || ext=webp
 rel="$game/$category/$item.$ext"
 mkdir -p "$repo/$game/$category"
+git -C "$repo" pull --rebase -q
 curl -fsSL --max-time 30 -o "$repo/$rel" "$url"
 file -b --mime-type "$repo/$rel" | grep -q '^image/' || { rm -f "$repo/$rel"; echo "not an image: $url" >&2; exit 1; }
-git -C "$repo" pull --rebase -q
 git -C "$repo" add "$rel"
 git -C "$repo" commit -q -F- <<EOF
 feat: add $rel
